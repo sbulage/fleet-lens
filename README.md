@@ -24,7 +24,7 @@ The button's hover text shows when that last happened. **Restart server** (red) 
 ## What it does
 
 | Feature | Source of truth |
-|---|---|
+| --- | --- |
 | Component cards and descriptions | `rancher/fleet-docs` (`concepts.md`, reference pages), cited as `file:line` |
 | YAML tabs: GitRepo, HelmOp, Bundle, fleet.yaml | the YAML examples in the docs; fields named in the issue are highlighted |
 | Builder (`/builder`) | documented fields, example values and comments; apiVersion/kind from the docs |
@@ -45,7 +45,7 @@ Shown for issues classified as enhancements (you can toggle Bug fix / Enhancemen
 dialog: pick a folder (type it or use a preset), read-only or read-write, optional model. **Review**
 shows the exact command, the folder and the full prompt. Nothing runs until you press **Run Claude**,
 and it runs exactly what you reviewed. The result can be copied or saved as `.md`.
-Each run is logged to `data/ai-audit.log`.
+Each run is logged to `data/ai-audit.log`. See [CREATE-WITH-AI.md](CREATE-WITH-AI.md)
 
 ## Commands
 
@@ -73,7 +73,7 @@ node tests/browser_ai.mjs                       # consent dialog with a fake cla
 
 ## Layout
 
-`fleetlens/profile.py` holds everything Fleet-specific (allowed repos, tabs, component keywords,
-CRD location) as data, so another project would be another profile. Logic lives in `docs.py`
-(index), `components.py`, `yamlgen.py`, `builder.py`, `yamlsubset.py` (strict YAML reader),
-`crd.py` (CRD fetch and validation), `ai.py` (Claude hand-off), `server.py`, `views.py`.
+- `fleetlens/profile.py` holds everything Fleet-specific (allowed repos, tabs, component keywords,
+CRD location) as data.
+- Logic lives in `docs.py`, `index.py`, `components.py`, `yamlgen.py`, `builder.py`, `yamlsubset.py` (strict YAML reader).
+- `crd.py` (CRD fetch and validation), `ai.py` (Claude hand-off), `server.py`, `views.py`.
