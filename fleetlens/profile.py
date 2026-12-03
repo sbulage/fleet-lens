@@ -51,6 +51,9 @@ BUILDERS = (
 )
 # Handled by the header (apiVersion/kind come from the docs block itself)
 BUILDER_HEADER_FIELDS = ("apiVersion", "kind", "metadata")
+# Maps the docs draw as `key: value` lines but the CRD defines as a list of items
+# (ref-gitrepo.md shows `bundles:` with repeated `base:` keys, i.e. list entries).
+BUILDER_LIST_GROUPS = ("spec.bundles",)
 
 # Where the real CRDs live (the validation source, next to the docs)
 CRD_REPO = "rancher/fleet"

@@ -93,11 +93,31 @@ def get(index, key, crds=None):
                        "hint": _hint(f["doc"]) if (is_block and not (f["subtree"] or "").strip()) else "",
                        "type": "block" if is_block else "scalar",
                        "value": text if is_block else value})
+    fields = _fold_list_groups(fields, file)
     fields.sort(key=lambda x: x["line"])
     # commented example lines of a field that also exists for real sort by the real line
     return {"key": key, "label": label, "file": file, "header": header, "crd": crdmod.label(crds),
             "start": [p for p in start if any(x["path"] == p for x in fields)],
             "fields": fields}
+
+
+def _fold_list_groups(fields, file):
+    """Replace the scalar children of a list-typed group by one block field holding a YAML list."""
+    for group in profile.BUILDER_LIST_GROUPS:
+        kids = [f for f in fields if f["path"].startswith(group + ".")]
+        if not kids:
+            continue
+        first = kids[0]
+        lines = [group.rsplit(".", 1)[1] + ":"]
+        for i, k in enumerate(kids):
+            leaf = k["path"][len(group) + 1:]
+            val = re.sub(r"\s*\((optional)\)\s*$", "", k["value"])
+            lines.append("%s%s: %s" % ("- " if i == 0 else "  ", leaf, val))
+        fields = [f for f in fields if f not in kids]
+        fields.append({"path": group, "line": first["line"], "cite": first["cite"], "doc": first["doc"],
+                       "optional": first["optional"], "crd": first["crd"], "hint": "", "type": "block",
+                       "value": "\n".join(lines)})
+    return fields
 
 
 def prefill(data, relevant_paths):

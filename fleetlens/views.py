@@ -54,7 +54,18 @@ def _layout(title, body, ctx, ref="", scripts=()):
 
 def home(ctx, docs_info, message=""):
     note = '<p class="hint">%s</p>' % esc(message) if message else ""
-    return _layout("Fleet Lens", """<section class="hero"><h1>From Fleet issue to documented YAML</h1>
+    return _layout("Fleet Lens", """<section class="hero"><svg class="hero-art" viewBox="0 0 220 130" role="img" aria-label="A magnifying glass inspecting a YAML file and finding a misplaced space">
+<rect x="6" y="8" width="150" height="112" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+<g font-family="ui-monospace,monospace" font-size="10" fill="var(--muted)">
+<text x="16" y="28">spec:</text><text x="26" y="44">repo: https://...</text>
+<text x="26" y="60">branch: main</text><text x="26" y="76">paths:</text>
+<text x="26" y="92">- simple</text><text x="16" y="108">targets: ???</text></g>
+<circle cx="150" cy="66" r="34" fill="var(--panel)" fill-opacity=".85" stroke="var(--accent)" stroke-width="6"/>
+<line x1="175" x2="208" y1="92" y2="124" stroke="var(--accent)" stroke-width="9" stroke-linecap="round"/>
+<g font-family="ui-monospace,monospace" font-size="13" font-weight="700" fill="var(--text)"><text x="124" y="62">&#183;&#183;repo:</text></g>
+<text x="124" y="80" font-size="9" fill="var(--bug)" font-family="ui-monospace,monospace">one space off!</text>
+</svg>
+<p class="hint">Spaces matter in YAML. Fleet Lens checks them so you don&#8217;t have to squint.</p><h1>From Fleet issue to documented YAML</h1>
 <p>Enter an issue. You get the Fleet components involved and the YAML for GitRepo, HelmOp, Bundle and fleet.yaml,
 every field cited to the official docs. %s</p>%s</section>""" % (esc(docs_info), note), ctx)
 

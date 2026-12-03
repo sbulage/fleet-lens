@@ -53,7 +53,7 @@ ul.recent .rn{grid-column:2;font:11px ui-monospace,monospace;color:var(--muted)}
 .themesel select{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:900px){.shell{flex-direction:column}aside#sidebar{width:100%;position:static}}
-.hero{padding:60px 0;text-align:center}.hero h1{font-size:40px;letter-spacing:-.03em;margin:0 0 10px}
+.hero{padding:60px 0;text-align:center}.hero-art{width:220px;max-width:60%;height:auto;margin:0 auto 6px;display:block}.hero h1{font-size:40px;letter-spacing:-.03em;margin:0 0 10px}
 .hero p{color:var(--muted);max-width:620px;margin:0 auto}
 .title{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
 .title h1{font-size:22px;margin:0;letter-spacing:-.02em}
@@ -124,7 +124,7 @@ select.mini{padding:6px 8px;border-radius:10px;border:1px solid var(--line);back
 input.fname{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);
 font:13px ui-monospace,monospace;width:200px;flex:none}
 input.fname[readonly]{opacity:.75}
-pre.yaml[data-cm=compact] span.cmx{display:none}pre.yaml[data-cm=none] span.cmr{display:none}
+pre.yaml[data-cm=compact] span.cmx{display:none}pre.yaml[data-cm=none] span.cmr,pre.yaml[data-cm=none] span.bl{display:none}
 pre.yaml[data-cm=compact] span.cmh::after{content:"  \\2026 +" attr(data-more) " more";color:var(--tk-cm);opacity:.7}
 details.fields{border-top:1px solid var(--line);padding:8px 16px}details.fields summary{cursor:pointer;color:var(--accent);font-size:13px}
 details.fields ul{margin:8px 0 0}
@@ -209,7 +209,7 @@ var FleetHL=(function(){
       if(!line.trim()){row.textContent=' ';return;}
       tokens(line).forEach(function(tok){var s=document.createElement('span');s.className='t-'+tok[0];s.textContent=tok[1];row.appendChild(s);});});}
   function markComments(pre){var rows=[].slice.call(pre.querySelectorAll('span.l')),isC=rows.map(function(r){return /^\s*#/.test(r.textContent);});
-  rows.forEach(function(r){r.classList.remove('cmx','cmh','cmr');r.removeAttribute('data-more');});
+  rows.forEach(function(r){r.classList.remove('cmx','cmh','cmr','bl');r.classList.toggle('bl',!r.textContent.trim());r.removeAttribute('data-more');});
   for(var i=0;i<rows.length;i++){if(!isC[i])continue;rows[i].classList.add('cmr');
     if(i>0&&isC[i-1]){rows[i].classList.add('cmx');}else{var n=1;while(isC[i+n])n++;if(n>1){rows[i].classList.add('cmh');rows[i].dataset.more=String(n-1);}}}}
   return {tokens:tokens,fill:fill,enhance:enhance,markComments:markComments};

@@ -104,3 +104,13 @@ class BuilderTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BundlesListTest(unittest.TestCase):
+    def test_bundles_is_one_list_block_not_a_map(self):
+        fields = builder._fold_list_groups([
+            {"path": "spec.bundles.base", "line": 5, "cite": "x:5", "doc": "d", "optional": True, "crd": None, "hint": "", "type": "scalar", "value": "a/b"},
+            {"path": "spec.bundles.options", "line": 6, "cite": "x:6", "doc": "", "optional": True, "crd": None, "hint": "", "type": "scalar", "value": "a/fleet.yaml (optional)"},
+        ], "x")
+        self.assertEqual([(f["path"], f["type"], f["value"]) for f in fields],
+                         [("spec.bundles", "block", "bundles:\n- base: a/b\n  options: a/fleet.yaml")])
