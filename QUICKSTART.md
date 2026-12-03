@@ -17,7 +17,7 @@ Open **http://127.0.0.1:8765**
 Then click **Refresh docs & CRDs** once. That downloads the Fleet CRDs, which the "Generate" check needs.
 
 ## Try it
-1. Type an issue number, for example `4140`, and press **Look up**.
+1. Type an issue number (any Fleet issue; pick one labelled `kind/enhancement` to see every feature) and press **Look up**.
 2. Switch the YAML tabs (GitRepo, HelmOp, Bundle, fleet.yaml). Highlighted lines are fields named in the issue.
 3. Click **Build a fleet.yaml from this issue's fields**, or open **Builder** in the header.
    Drag fields onto the canvas, edit values, press **Generate**. The result is checked against the real CRD.
@@ -30,7 +30,7 @@ Then click **Refresh docs & CRDs** once. That downloads the Fleet CRDs, which th
 
 ## Terminal only (no browser)
 ```bash
-python3 -m fleetlens issue 4140
+python3 -m fleetlens issue <number>
 python3 -m fleetlens issue rancher/fleet#6093 --json
 ```
 

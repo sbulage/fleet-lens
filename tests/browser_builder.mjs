@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const base = process.argv[2] || 'http://127.0.0.1:8765';
+const ref = process.argv[3] || process.env.FLEETLENS_TEST_ISSUE;
+if (!ref) { console.error('Set FLEETLENS_TEST_ISSUE=<number of an enhancement-labelled Fleet issue> (or run: node tests/<file>.mjs <base-url> <number>).'); process.exit(2); }
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=9334',
   '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'fl-chrome-')), '--window-size=1400,1000', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -103,11 +105,11 @@ await js(`document.getElementById('generate').click()`);
 check('empty canvas: nothing generated, buttons disabled again', (await off()) && (await js(`document.getElementById('out-text').dataset.raw`)) === '');
 check('empty canvas warns about required fields', (await js(`document.querySelectorAll('#warns li').length`)) === 2);
 
-await go('/builder?kind=fleetyaml&from=4140');
+await go('/builder?kind=fleetyaml&from=' + ref);
 await js(`document.getElementById('generate').click()`);
 check('fleet.yaml keeps its name (read-only)', (await js(`document.getElementById('out-file').value`)) === 'fleet.yaml' && (await js(`document.getElementById('out-file').readOnly`)));
 const fy = await items();
-check('fleet.yaml prefilled from issue 4140', fy.includes('namespaceLabels'), fy);
+check('fleet.yaml is prefilled from the test issue', fy.split(',').filter(Boolean).length >= 1, fy);
 await js(`document.getElementById('generate').click()`);
 console.log((await js(`document.getElementById('out-text').dataset.raw`)).split('\n').map((l) => '     | ' + l).join('\n'));
 

@@ -5,7 +5,8 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const base = process.argv[2] || 'http://127.0.0.1:8765';
-const ref = process.argv[3] || '4140';
+const ref = process.argv[3] || process.env.FLEETLENS_TEST_ISSUE;
+if (!ref) { console.error('Set FLEETLENS_TEST_ISSUE=<number of an enhancement-labelled Fleet issue> (or run: node tests/<file>.mjs <base-url> <number>).'); process.exit(2); }
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=9338',
   '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'fl-chrome-')), '--window-size=1400,1000', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -51,7 +51,7 @@ Each run is logged to `data/ai-audit.log`.
 
 ```bash
 python3 -m fleetlens serve [port]       # the web app
-python3 -m fleetlens issue 4140         # the same analysis in the terminal (--json for machines)
+python3 -m fleetlens issue <number>  # the same analysis in the terminal (--json for machines)
 python3 -m fleetlens refresh            # pull docs, rebuild the index
 python3 -m fleetlens index              # rebuild the index from the local clone only
 ```
@@ -62,7 +62,8 @@ python3 -m fleetlens index              # rebuild the index from the local clone
 python3 -m unittest discover -s tests -t .      # offline unit and server tests
 node tests/builder_gen.test.mjs                 # the YAML generator, no browser
 node tests/highlight.test.mjs                   # the YAML syntax highlighter, no browser
-# browser tests (Chrome headless over the DevTools protocol, no npm packages). Server must be running:
+# browser tests (Chrome headless over the DevTools protocol, no npm packages). Server must be running.
+# They need one real enhancement-labelled Fleet issue: export FLEETLENS_TEST_ISSUE=<number>
 node tests/browser_smoke.mjs                    # tabs, copy, theme, sidebar
 node tests/browser_builder.mjs                  # builder, CRD check, restart
 node tests/browser_ui.mjs                       # header layout at 6 widths, comments, YAML themes, glossary
